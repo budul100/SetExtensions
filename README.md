@@ -31,7 +31,7 @@ Public extension methods are defined in `SetExtensions.Extensions`:
 - `ToNeighborGroups<T, TKey>(this IEnumerable<IEnumerable<T>> sequences, Func<T, TKey> keySelector, bool mergeEnds = false)`  
   Produces groups of neighbor triplets `(Previous, Current, Next)` from the sequences using a combined strategy that first clusters by `Current` (via `keySelector`) and then groups by best overlaps of previous/next elements. The optional `mergeEnds` parameter (default `false`) controls whether sequence ends may be treated as compatible when comparing neighbors. Missing neighbors are represented by `default(T)`.
 
-- `Transponded<T>(this IEnumerable<IEnumerable<T>> sets)`  
+- `Transposed<T>(this IEnumerable<IEnumerable<T>> sets)`  
   Transposes the collection of sequences: returns the i-th elements across all input sequences as the i-th output sequence (matrix transpose). If an input sequence is shorter, `default(T)` is used for missing positions. The implementation materializes inner sequences to arrays for performance.
 
 ## Small usage examples
@@ -56,7 +56,7 @@ var segments = setsForSeg.Segmented();
 
 // Transpose 
 var rows = new[] { new[] { "a","b" }, new[] { "c","d" } }; 
-var cols = rows.Transponded(); 
+var cols = rows.Transposed(); 
 // yields ["a","c"], ["b","d"]
 
 // Neighbor groups (example uses string key) 

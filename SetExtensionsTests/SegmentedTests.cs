@@ -44,21 +44,10 @@ public class SegmentedTests
     }
 
     /// <summary>
-    /// Null input must throw ArgumentNullException.
-    /// </summary>
-    [Fact]
-    public void Segmented_NullInput_ThrowsArgumentNullException()
-    {
-        IEnumerable<IEnumerable<int>> sequences = null;
-
-        Assert.Throws<ArgumentNullException>(() => sequences.Segmented().ToArray());
-    }
-
-    /// <summary>
     /// Performance check: segments values read from a CSV file (smoke/perf test).
     /// </summary>
     [Fact]
-    public void Segmented_PerformanceOnCsv()
+    public void Segmented_LargeCsv_CompletesInReasonableTime()
     {
         var folderName = Path.Combine(
             path1: Path.GetTempPath(),
@@ -91,6 +80,17 @@ public class SegmentedTests
                     recursive: true);
             }
         }
+    }
+
+    /// <summary>
+    /// Null input must throw ArgumentNullException.
+    /// </summary>
+    [Fact]
+    public void Segmented_NullInput_ThrowsArgumentNullException()
+    {
+        IEnumerable<IEnumerable<int>> sequences = null;
+
+        Assert.Throws<ArgumentNullException>(() => sequences.Segmented().ToArray());
     }
 
     /// <summary>

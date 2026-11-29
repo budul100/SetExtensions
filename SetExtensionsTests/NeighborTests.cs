@@ -39,6 +39,35 @@ public class NeighborTests
     }
 
     /// <summary>
+    /// Verifies that a provided key selector is used
+    /// to normalize values (e.g. case-insensitive grouping).
+    /// </summary>
+    [Fact]
+    public void ToNeighborGroups_KeySelector_NormalizesValues()
+    {
+        IEnumerable<IEnumerable<string>> sequences =
+        [
+            ["a", "b", "c"],
+            ["A", "B", "C"]
+        ];
+
+        var groups = sequences
+            .ToNeighborGroups(s => s.ToUpperInvariant()).ToList();
+
+        Assert.Equal(3, groups.Count);
+
+        var allTriplets = groups
+            .SelectMany(g => g).ToList();
+
+        Assert.Equal(6, allTriplets.Count);
+
+        Assert.Contains(allTriplets,
+            t => (t.Previous == "a" && t.Current == "b") || (t.Current == "b" && t.Next == "c"));
+        Assert.Contains(allTriplets,
+            t => (t.Previous == "A" && t.Current == "B") || (t.Current == "b" && t.Next == "C"));
+    }
+
+    /// <summary>
     /// Confirms that MaxByPrevOrNext strategy picks the largest group first when grouping.
     /// </summary>
     [Fact]
@@ -135,35 +164,6 @@ public class NeighborTests
 
         Assert.Equal(6, groups.Count);
         Assert.Equal(8, groups.Sum(e => e.Count()));
-    }
-
-    /// <summary>
-    /// Verifies that a provided key selector is used
-    /// to normalize values (e.g. case-insensitive grouping).
-    /// </summary>
-    [Fact]
-    public void ToNeighborGroups_UsesKeySelectorToNormalizeValues()
-    {
-        IEnumerable<IEnumerable<string>> sequences =
-        [
-            ["a", "b", "c"],
-            ["A", "B", "C"]
-        ];
-
-        var groups = sequences
-            .ToNeighborGroups(s => s.ToUpperInvariant()).ToList();
-
-        Assert.Equal(3, groups.Count);
-
-        var allTriplets = groups
-            .SelectMany(g => g).ToList();
-
-        Assert.Equal(6, allTriplets.Count);
-
-        Assert.Contains(allTriplets,
-            t => (t.Previous == "a" && t.Current == "b") || (t.Current == "b" && t.Next == "c"));
-        Assert.Contains(allTriplets,
-            t => (t.Previous == "A" && t.Current == "B") || (t.Current == "b" && t.Next == "C"));
     }
 
     /// <summary>

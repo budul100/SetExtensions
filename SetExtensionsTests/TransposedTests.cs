@@ -1,11 +1,11 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using SetExtensions;
 using Xunit;
 
 namespace SetExtensionsTests;
 
-public class TranspondedTests
+public class TransposedTests
 {
     #region Private Fields
 
@@ -20,7 +20,7 @@ public class TranspondedTests
     /// yields correct columns and triggers expected enumerations.
     /// </summary>
     [Fact]
-    public void Transponded_FromEnumerableWithLazySources()
+    public void Transposed_LazySources_ReturnsColumns()
     {
         var sets = new List<IEnumerable<int?>>()
         {
@@ -33,7 +33,7 @@ public class TranspondedTests
 
         yieldCount = 0;
 
-        var result = sets.Transponded().ToArray();
+        var result = sets.Transposed().ToArray();
 
         Assert.Equal(5, yieldCount);
         Assert.Equal(4, result.Length);
@@ -57,7 +57,7 @@ public class TranspondedTests
     /// yields expected columns (reference types, nulls for missing).
     /// </summary>
     [Fact]
-    public void Transponded_Values_DifferentSizes_Class()
+    public void Transposed_Values_DifferentSizes_Class()
     {
         var set1 = new string[] { "1", "2", "3" };
         var set2 = new string[] { "1", "1", "2", "2" };
@@ -67,7 +67,7 @@ public class TranspondedTests
 
         var sets = new List<string[]>() { set1, set2, set3, set4, set5, default };
 
-        var result = sets.Transponded().ToArray();
+        var result = sets.Transposed().ToArray();
 
         Assert.Equal(4, result.Length);
 
@@ -90,7 +90,7 @@ public class TranspondedTests
     /// yields expected columns (value types, default when missing).
     /// </summary>
     [Fact]
-    public void Transponded_Values_DifferentSizes_Struct()
+    public void Transposed_Values_DifferentSizes_Struct()
     {
         var set1 = new int[] { 1, 2, 3 };
         var set2 = new int[] { 1, 1, 2, 2 };
@@ -100,7 +100,7 @@ public class TranspondedTests
 
         var sets = new List<int[]>() { set1, set2, set3, set4, set5, default };
 
-        var result = sets.Transponded().ToArray();
+        var result = sets.Transposed().ToArray();
 
         Assert.Equal(4, result.Length);
 
@@ -122,7 +122,7 @@ public class TranspondedTests
     /// Transposition when most sequences share the same length yields expected columns.
     /// </summary>
     [Fact]
-    public void Transponded_Values_SameSizes()
+    public void Transposed_Values_SameSizes()
     {
         var set1 = new int[] { 1, 2, 3 };
         var set2 = new int[] { 1, 1, 2 };
@@ -132,7 +132,7 @@ public class TranspondedTests
 
         var sets = new List<int[]>() { set1, set2, set3, set4, set5, default };
 
-        var result = sets.Transponded().ToArray();
+        var result = sets.Transposed().ToArray();
 
         Assert.Equal(3, result.Length);
 

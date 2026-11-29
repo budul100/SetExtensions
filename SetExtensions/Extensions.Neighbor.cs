@@ -85,7 +85,9 @@ public static partial class Extensions
                 foreach (var item in prevGroup)
                 {
                     if (remaining.Contains(item))
+                    {
                         count++;
+                    }
                 }
 
                 if (count > bestCount)
@@ -102,7 +104,9 @@ public static partial class Extensions
                 foreach (var item in nextGroup)
                 {
                     if (remaining.Contains(item))
+                    {
                         count++;
+                    }
                 }
 
                 if (count > bestCount)
@@ -114,7 +118,9 @@ public static partial class Extensions
 
             // Every triplet is part of at least one candidate group, so this is only a safety net
             if (bestGroup is null || bestCount == 0)
+            {
                 break;
+            }
 
             var chosen = bestGroup
                 .Where(remaining.Contains).ToArray();
@@ -311,11 +317,15 @@ public static partial class Extensions
 
         // a.prev == b.next ?
         if (!a.PrevIsDefault && !b.NextIsDefault && cmp.Equals(a.PrevKey, b.NextKey))
+        {
             return false;
+        }
 
         // b.prev == a.next ?
         if (!b.PrevIsDefault && !a.NextIsDefault && cmp.Equals(b.PrevKey, a.NextKey))
+        {
             return false;
+        }
 
         return true;
     }
@@ -327,7 +337,9 @@ public static partial class Extensions
 
         // Current must match by key
         if (!cmp.Equals(a.CurrKey, b.CurrKey))
+        {
             return false;
+        }
 
         // Next: equal by key OR one side is default
         bool nextOk = a.NextIsDefault
@@ -335,7 +347,9 @@ public static partial class Extensions
             || cmp.Equals(a.NextKey, b.NextKey);
 
         if (!nextOk)
+        {
             return false;
+        }
 
         // If mergeEnds == false, Previous must also be compatible:
         if (!mergeEnds
@@ -346,7 +360,9 @@ public static partial class Extensions
 
         // no crossing: prev <-> next
         if (!IsCompatibleCrossing(a, b))
+        {
             return false;
+        }
 
         return true;
     }
@@ -358,7 +374,9 @@ public static partial class Extensions
 
         // Current must match by key
         if (!cmp.Equals(a.CurrKey, b.CurrKey))
+        {
             return false;
+        }
 
         // Previous: equal by key OR one side is default
         bool prevOk = a.PrevIsDefault
@@ -366,7 +384,9 @@ public static partial class Extensions
             || cmp.Equals(a.PrevKey, b.PrevKey);
 
         if (!prevOk)
+        {
             return false;
+        }
 
         // If mergeEnds == false, Next must also be compatible:
         if (!mergeEnds
@@ -377,7 +397,9 @@ public static partial class Extensions
 
         // no crossing: prev <-> next
         if (!IsCompatibleCrossing(a, b))
+        {
             return false;
+        }
 
         return true;
     }

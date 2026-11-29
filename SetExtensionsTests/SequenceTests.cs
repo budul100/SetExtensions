@@ -13,7 +13,7 @@ public class SequenceTests
     /// Verifies that CartesianProduct returns all combinations for the provided input sequences.
     /// </summary>
     [Fact]
-    public void CartesianProduct_ReturnsAllCombinations()
+    public void CartesianProduct_Sets_ReturnsAllCombinations()
     {
         var set1 = new int[] { 1, 2, 3 };
         var set2 = new int[] { 2, 3, 4 };
@@ -59,7 +59,7 @@ public class SequenceTests
     /// Tests symmetric multiset subset detection (either sequence may be subset of the other).
     /// </summary>
     [Fact]
-    public void IsSubSetOfOrOther_EitherDirection()
+    public void IsSubSetOfOrOther_Sets_ChecksBothDirections()
     {
         var set1 = new object[] { 1, default, 3 };
         var set2 = new object[] { 1, 1, default, 3, default, 3 };
@@ -83,7 +83,7 @@ public class SequenceTests
     /// Tests multiset subset behaviour: counts and duplicates must be respected.
     /// </summary>
     [Fact]
-    public void IsSubSetOf_MultisetSubsetBehavior()
+    public void IsSubSetOf_Multisets_RespectsCountsAndDuplicates()
     {
         var set1 = new object[] { 1, default, 3 };
         var set2 = new object[] { 1, 1, default, 3, default, 3 };

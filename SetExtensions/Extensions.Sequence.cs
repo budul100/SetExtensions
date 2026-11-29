@@ -166,7 +166,7 @@ public static partial class Extensions
     /// <typeparam name="T">Element type.</typeparam>
     /// <param name="sequences">Input sequences.</param>
     /// <returns>Transposed collections of elements.</returns>
-    public static IEnumerable<IEnumerable<T>> Transponded<T>(this IEnumerable<IEnumerable<T>> sequences)
+    public static IEnumerable<IEnumerable<T>> Transposed<T>(this IEnumerable<IEnumerable<T>> sequences)
     {
         ArgumentNullException.ThrowIfNull(sequences);
 
@@ -181,7 +181,7 @@ public static partial class Extensions
         for (var index = 0; index < length; index++)
         {
             var currents = relevants
-                .GetTranspondeds(index).ToArray();
+                .GetTransposed(index).ToArray();
 
             result.Add(currents);
         }
@@ -224,7 +224,7 @@ public static partial class Extensions
         return result;
     }
 
-    private static IEnumerable<T> GetTranspondeds<T>(this T[][] sequences, int index)
+    private static IEnumerable<T> GetTransposed<T>(this T[][] sequences, int index)
     {
         foreach (var set in sequences)
         {
