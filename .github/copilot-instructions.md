@@ -45,12 +45,13 @@
 - Projection roundtrips must be lossless within a defined tolerance; add tests for roundtrip drift when touching projection code.
 
 ## Dependencies & Tooling
-- Code must build with Visual Studio 2022. Do not use language or SDK features that require a newer IDE unless the project file explicitly targets them.
+- Code must build with Visual Studio 2026 with the .NET 10 SDK (see global.json). Do not use language or SDK features that require a newer IDE unless the project file explicitly targets them.
 - Do not add NuGet dependencies without stating why. Prefer BCL functionality.
+- Package versions are managed centrally in `Directory.Packages.props`. Do not put `Version` attributes on `PackageReference` items.
 - Keep warnings at zero; do not suppress analyzer warnings without a justifying comment.
 
 ## Testing
-- Test framework: xUnit.
+- Test framework: xUnit v3 on Microsoft.Testing.Platform (configured in `global.json`). No Microsoft.NET.Test.Sdk, no VSTest adapters.
 - Test names follow `Method_Scenario_ExpectedResult`.
 - Cover edge cases (empty input, boundaries, cycles in graphs, date/time boundaries such as DST changes and midnight crossings).
 

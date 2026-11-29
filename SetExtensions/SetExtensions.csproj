@@ -1,40 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<TargetFrameworks>net10.0</TargetFrameworks>
-		<Version>1.18.0</Version>
-		<FileVersion>$(Version)</FileVersion>
-		<AssemblyVersion>$(Version)</AssemblyVersion>
-		<AssemblyName>SetExtensions</AssemblyName>
-		<Authors>budul</Authors>
-		<Description>Multiple extension methods to determine, manipulate and adjust enumerable data sets</Description>
-		<RepositoryUrl>https://github.com/budul100/SetExtensions</RepositoryUrl>
+  <PropertyGroup>
+    <Version>2.0.0</Version>
+    <PackageId>budul.SetExtensions</PackageId>
+    <Description>Multiple extension methods to determine, manipulate and adjust enumerable data sets</Description>
+    <PackageTags>enumerable-sets;enumerable-set-helpers;extensions</PackageTags>
+    <PackageProjectUrl>https://github.com/budul100/SetExtensions</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/budul100/SetExtensions</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
 
-		<PackageId>budul.SetExtensions</PackageId>
-		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<PackageTags>Enumerable sets, Enumerable set helpers</PackageTags>
-		<PackageProjectUrl>https://www.nuget.org/packages/budul.SetExtensions</PackageProjectUrl>
-		<PackageReadmeFile>README.md</PackageReadmeFile>
-
-		<DebugType>portable</DebugType>
-		<OutputType>Library</OutputType>
-		<IncludeSymbols>true</IncludeSymbols>
-		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
-		<EmbedUntrackedSources>true</EmbedUntrackedSources>
-		<GenerateDocumentationFile>true</GenerateDocumentationFile>
-		<PublishRepositoryUrl>true</PublishRepositoryUrl>
-
-		<!-- No package by default-->
-		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
-	</PropertyGroup>
-	
-	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
-		<!-- Package for release only -->
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<None Include="../README.md" Pack="true" PackagePath="\" />
-	</ItemGroup>
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
 </Project>

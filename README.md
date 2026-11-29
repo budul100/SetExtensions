@@ -1,7 +1,16 @@
 # SetExtensions
 
-Lightweight C# extension methods for working with collections of sets (`IEnumerable<IEnumerable<T>>`).  
-Supports .NET 10.
+[![NuGet](https://img.shields.io/nuget/v/budul.SetExtensions.svg)](https://www.nuget.org/packages/budul.SetExtensions) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Lightweight C# extension methods for working with collections of sets (`IEnumerable<IEnumerable<T>>`).
+
+## Installation
+
+```powershell
+dotnet add package budul.SetExtensions
+```
+
+Targets `net10.0`.
 
 ## Quick overview
 
@@ -27,7 +36,7 @@ Public extension methods are defined in `SetExtensions.Extensions`:
 
 ## Small usage examples
 
-```csharp	
+```csharp
 using SetExtensions;
 // Cartesian product 
 var sets = new[] { new[] {1,2}, new[] {3,4} }; 
@@ -56,6 +65,19 @@ var groups = sequences.ToNeighborGroups(s => s);
 // yields [(null, "a", "b"), (null, "a", "b")], [("a", "b", null), ("a", "b", "c"), (null, "b", "c")], [("b", "c", null), ("b", "c", null)]
 ```
 
+## Migration to 2.0
+
+- Only `net10.0` is supported. Older target frameworks were dropped, stay on 1.x if you need them.
+
+## Build and test
+
+```powershell
+dotnet build
+dotnet test
+```
+
+The tests use xUnit.net v3 on Microsoft.Testing.Platform, the runner is configured in `global.json`.
+
 ## License
 
-This project is licensed under the MIT License.
+MIT, see [LICENSE](LICENSE).
