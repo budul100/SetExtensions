@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using SetExtensions;
 using Xunit;
 
-namespace SetExtensionsTests;
+namespace SetExtensions.Tests;
 
 public class SegmentedTests
 {

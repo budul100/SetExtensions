@@ -6,5 +6,5 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="SetExtensions/SetExtensions.csproj" />
-  <Project Path="SetExtensionsTests/SetExtensionsTests.csproj" />
+  <Project Path="SetExtensions.Tests/SetExtensions.Tests.csproj" />
 </Solution>

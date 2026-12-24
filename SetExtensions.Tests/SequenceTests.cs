@@ -1,9 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using SetExtensions;
 using Xunit;
 
-namespace SetExtensionsTests;
+namespace SetExtensions.Tests;
 
 public class SequenceTests
 {

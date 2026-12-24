@@ -356,7 +356,9 @@ public static partial class Extensions
             && !a.PrevIsDefault
             && !b.PrevIsDefault
             && !cmp.Equals(a.PrevKey, b.PrevKey))
+        {
             return false;
+        }
 
         // no crossing: prev <-> next
         if (!IsCompatibleCrossing(a, b))
@@ -393,7 +395,9 @@ public static partial class Extensions
             && !a.NextIsDefault
             && !b.NextIsDefault
             && !cmp.Equals(a.NextKey, b.NextKey))
+        {
             return false;
+        }
 
         // no crossing: prev <-> next
         if (!IsCompatibleCrossing(a, b))
